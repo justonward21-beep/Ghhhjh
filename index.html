@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fayani - Elegant & Harmony</title>
+    <!-- خط Cairo الاحترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة Swiper لسحب الصور باللمس -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        :root {
+            --primary-color: #1a252f;
+            --accent-color: #c5a880; /* لون ذهبي متناغم يعكس الفخامة */
+            --bg-color: #fdfcfb;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* الهيدر واللوغو الدائري الاحترافي */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .brand-slogan {
+            font-size: 1rem;
+            color: var(--accent-color);
+            font-style: italic;
+            text-transform: capitalize;
+            font-weight: 400;
+        }
+
+        /* حاوية العرض */
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* معرض الصور القابل للسحب */
+        .swiper {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+            overflow: hidden;
+            background: #fff;
+            margin-bottom: 30px;
+        }
+
+        .swiper-slide {
+            position: relative;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(26, 37, 47, 0.9);
+            color: var(--accent-color);
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid var(--accent-color);
+        }
+
+        /* استمارة الطلب */
+        .order-form-container {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f1eeea;
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .form-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+            background-color: #fafafa;
+            text-align: right;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.15);
+        }
+
+        /* زر اطلب الآن (Order Now) - ظاهر وثابت */
+        .btn-order-now {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(26, 37, 47, 0.2);
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-order-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 168, 128, 0.3);
+            background: linear-gradient(135deg, #c5a880 0%, #b39266 100%);
+        }
+
+        .btn-order-now:active {
+            transform: translateY(1px);
+        }
+
+        /* التنبيهات */
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر واللوغو والماركة -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="fayani Logo" onerror="this.src='https://via.placeholder.com/150/1a252f/c5a880?text=fayani'">
+        </div>
+        <h1 class="brand-name">fayani</h1>
+        <p class="brand-slogan">Elegant and harmony</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- معرض الصور السحاب المتفاعل واللمسي (6 أنواع) -->
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" data-model="الموديل 1 (prod1.png)">
+                    <span class="product-badge">الموديل الأول</span>
+                    <img src="prod1.png" alt="fayani Prod 1" onerror="this.src='https://via.placeholder.com/500x600/eaeaea/333?text=prod1.png'">
+                </div>
+                <div class="swiper-slide" data-model="الموديل 2 (prod2.png)">
+                    <span class="product-badge">الموديل الثاني</span>
+                    <img src="prod2.png" alt="fayani Prod 2" onerror="this.src='https://via.placeholder.com/500x600/eaeaea/333?text=prod2.png'">
+                </div>
+                <div class="swiper-slide" data-model="الموديل 3 (prod3.png)">
+                    <span class="product-badge">الموديل الثالث</span>
+                    <img src="prod3.png" alt="fayani Prod 3" onerror="this.src='https://via.placeholder.com/500x600/eaeaea/333?text=prod3.png'">
+                </div>
+                <div class="swiper-slide" data-model="الموديل 4 (prod4.png)">
+                    <span class="product-badge">الموديل الرابع</span>
+                    <img src="prod4.png" alt="fayani Prod 4" onerror="this.src='https://via.placeholder.com/500x600/eaeaea/333?text=prod4.png'">
+                </div>
+                <div class="swiper-slide" data-model="الموديل 5 (prod5.png)">
+                    <span class="product-badge">الموديل الخامس</span>
+                    <img src="prod5.png" alt="fayani Prod 5" onerror="this.src='https://via.placeholder.com/500x600/eaeaea/333?text=prod5.png'">
+                </div>
+                <div class="swiper-slide" data-model="الموديل 6 (prod6.png)">
+                    <span class="product-badge">الموديل السادس</span>
+                    <img src="prod6.png" alt="fayani Prod 6" onerror="this.src='https://via.placeholder.com/500x600/eaeaea/333?text=prod6.png'">
+                </div>
+            </div>
+            <!-- نقاط مؤشر التصفح المدمجة -->
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- إستمارة الطلب وبداخلها زر الإرسال المباشر -->
+        <div class="order-form-container">
+            <h2 class="form-title">إستمارة الطلب السريع</h2>
+            
+            <div id="alertSuccess" class="alert alert-success">✓ تم إرسال طلبك بنجاح! سنتصل بك فوراً لتأكيد التوصيل.</div>
+            <div id="alertError" class="alert alert-error">✗ فشل إرسال الطلب، تأكد من اتصالك بالإنترنت وأعد المحاولة.</div>
+
+            <form id="orderForm">
+                
+                <!-- الموديل المختار يتغير تلقائياً وبشكل حيوي فور السحب الفوري للصورة في الأعلى -->
+                <div class="form-group">
+                    <label for="productType">النوع المحدد حالياً (اسحب الصور لتغييره):</label>
+                    <input type="text" id="productType" class="form-control" value="الموديل 1 (prod1.png)" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstName">الاسم:</label>
+                    <input type="text" id="firstName" class="form-control" placeholder="الاسم الأول" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">اللقب:</label>
+                    <input type="text" id="lastName" class="form-control" placeholder="اللقب" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="0XXXXXXXXX" pattern="[0-9]{9,10}" title="يرجى إدخال رقم هاتف جزائري صحيح متكون من 9 أو 10 أرقام" required>
+                </div>
+
+                <!-- قائمة الولايات الجزائرية -->
+                <div class="form-group">
+                    <label for="wilaya">الولاية:</label>
+                    <select id="wilaya" class="form-control" required>
+                        <option value="" disabled selected>-- اختر الولاية --</option>
+                        <option value="01- أدرار">01- أدرار</option>
+                        <option value="02- الشلف">02- الشلف</option>
+                        <option value="03- الأغواط">03- الأغواط</option>
+                        <option value="04- أم البواقي">04- أم البواقي</option>
+                        <option value="05- باتنة">05- باتنة</option>
+                        <option value="16- الجزائر">16- الجزائر</option>
+                        <option value="31- وهران">31- وهران</option>
+                        <!-- أضف بقية الولايات هنا حسب الحاجة -->
+                    </select>
+                </div>
+
+                <!-- زر الإرسال والطلب الصريح والظاهر في الأسفل -->
+                <button type="submit" class="btn-order-now" id="submitBtn">ORDER NOW</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- مكتبة Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // إعداد السلايدر وربطه بحقل إدخال الموديل بشكل حيوي
+        const swiper = new Swiper('.swiper', {
+            loop: false,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            on: {
+                slideChange: function () {
+                    const activeSlide = this.slides[this.activeIndex];
+                    const modelName = activeSlide.getAttribute('data-model');
+                    document.getElementById('productType').value = modelName;
+                }
+            }
+        });
+
+        // كود معالجة إرسال الفورم (يمكنك ربطه بالـ API الخاص بالتلغرام هنا)
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const alertSuccess = document.getElementById('alertSuccess');
+            const alertError = document.getElementById('alertError');
+
+            // تغيير حالة الزر أثناء الإرسال ليعطي انطباع احترافي
+            submitBtn.innerText = "جاري إرسال الطلب...";
+            submitBtn.disabled = true;
+
+            // محاكاة إرسال البيانات بنجاح (استبدلها بـ fetch للتلغرام)
+            setTimeout(() => {
+                alertSuccess.style.display = 'block';
+                alertError.style.display = 'none';
+                submitBtn.innerText = "ORDER NOW";
+                submitBtn.disabled = false;
+                
+                // إعادة تهيئة الحقول بعد النجاح
+                document.getElementById('firstName').value = '';
+                document.getElementById('lastName').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('wilaya').selectedIndex = 0;
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
